@@ -13,8 +13,12 @@ platform-specific:
 - [x] Install `vde_vmnet` tools
 - [x] Run `vde_vmnet` tools (sudoers file)
 - [x] Create `/private/var/run/rancher-desktop-lima`
+  - This gets deleted every boot
+  - Use `/var/run` directly, with prefix?
 - [ ] `/etc/paths.d` management
 - [x] Create docker socket symlink
+- [ ] Self-updating of setuid helper
+  - Are the SUSE certs (per-dev) using the same cert?
 
 ### Linux
 - [x] Create docker socket symlink
@@ -35,6 +39,15 @@ platform-specific:
 - Issues around conflicting sudoers configuration
 - Not great for admin access
 
+### LaunchDaemon
+- macOS only
+- Single prompt to install
+- socket activation
+  - include which interface to use in the request?
+- Convention seems to be to drop the executable in
+  `/Library/PrivilegedHelperTools/`
+- Maybe use [SMJobBless](https://developer.apple.com/documentation/servicemanagement/1431078-smjobbless) instead?
+
 ### Privileged helper
 - macOS/Linux: setuid binary
   - Need to hard-code things, but should be safe with adequate checking
@@ -45,10 +58,9 @@ platform-specific:
 
 ## Planning
 - Ignore Windows for now
-- Temporarily introduce a (hidden) setting to disable privileged access
 - Make lima.ts fall back when no privileged access
+- === release checkpoint here ===
+- Temporarily introduce a (hidden) setting to disable privileged access
 - Use a setuid helper on macOS / Linux
 - Hack up lima to _not_ [use sudo](https://github.com/lima-vm/lima/blob/v0.8.3/pkg/networks/reconcile/reconcile.go#L69)
 - Remove setting, check setuid bit on helper instead
-
-- Must check version between setuid helper & main app, ignore it if versions mismatch (not just older)
